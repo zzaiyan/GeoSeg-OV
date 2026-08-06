@@ -4,7 +4,7 @@
   <img src="assets/banner.jpg" width="95%">
 </p>
 
-<h2 align="center">🛰️ GeoSeg: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation</h2>
+<h2 align="center">🛰️ GeoSeg-OV: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation</h2>
 
 Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, Jundong Chen<sup>4</sup>, Hongruixuan Chen<sup>5</sup>, Shaoguang Huang<sup>1,*</sup>, Hongyan Zhang<sup>1</sup>
 
@@ -35,7 +35,7 @@ Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, J
   <img src="assets/example.jpg" width="95%">
 </p>
 
-> **GeoSeg** is a structure-guided cost aggregation framework for open-vocabulary remote sensing semantic segmentation. Instead of using auxiliary vision foundation model features as additional visual-text matching evidence, GeoSeg keeps the CLIP matching space intact and uses frozen VFM features as structural priors to guide where cost tokens exchange information.
+> **GeoSeg-OV** is a structure-guided cost aggregation framework for open-vocabulary remote sensing semantic segmentation. Instead of using auxiliary vision foundation model features as additional visual-text matching evidence, GeoSeg-OV keeps the CLIP matching space intact and uses frozen VFM features as structural priors to guide where cost tokens exchange information.
 
 ## 📰 News
 
@@ -44,9 +44,9 @@ Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, J
 <a id="overview"></a>
 ## 🌍 Overview
 
-GeoSeg addresses open-vocabulary semantic segmentation for remote sensing imagery, where models must recognize user-specified land-cover categories across heterogeneous geographic regions, sensors, and spatial resolutions. The project provides the training and evaluation code for GeoSeg, together with dataset registration files, class vocabularies, and scripts for cross-dataset evaluation on the HRLC benchmark.
+GeoSeg-OV addresses open-vocabulary semantic segmentation for remote sensing imagery, where models must recognize user-specified land-cover categories across heterogeneous geographic regions, sensors, and spatial resolutions. The project provides the training and evaluation code for GeoSeg-OV, together with dataset registration files, class vocabularies, and scripts for cross-dataset evaluation on the HRLC benchmark.
 
-GeoSeg follows the cost aggregation paradigm and introduces structural priors from frozen vision foundation models to improve cross-dataset generalization while preserving CLIP-based open-vocabulary recognition.
+GeoSeg-OV follows the cost aggregation paradigm and introduces structural priors from frozen vision foundation models to improve cross-dataset generalization while preserving CLIP-based open-vocabulary recognition.
 
 <p align="center">
   <img src="assets/framework.svg" width="95%">
@@ -172,7 +172,7 @@ root = "TODO_LOCAL_PATH_TO/GHRLandCover"
 <a id="model-zoo"></a>
 ## 🏆 Model Zoo
 
-Pretrained GeoSeg checkpoints will be provided here.
+Pretrained GeoSeg-OV checkpoints will be provided here.
 
 | Training set | Backbone | Auxiliary VFM | mIoU Avg. | Checkpoint | Log |
 | --- | --- | --- | ---: | --- | --- |
@@ -182,13 +182,13 @@ Pretrained GeoSeg checkpoints will be provided here.
 <a id="training"></a>
 ### Training
 
-Train GeoSeg on FLAIR with CLIP ViT-B/16:
+Train GeoSeg-OV on FLAIR with CLIP ViT-B/16:
 
 ```bash
 sh run_flair.sh configs/vitb_384_flair.yaml 1 output_flair
 ```
 
-Train GeoSeg on OpenEarthMap with CLIP ViT-B/16:
+Train GeoSeg-OV on OpenEarthMap with CLIP ViT-B/16:
 
 ```bash
 sh run_oem.sh configs/vitb_384_oem.yaml 1 output_oem
@@ -245,7 +245,7 @@ Main cross-dataset results and qualitative comparisons will be updated after rel
 
 ```text
 GeoSeg/
-+-- cat_seg/                 # GeoSeg model, CAT-Seg components, dataset registration
++-- cat_seg/                 # GeoSeg-OV model, CAT-Seg components, dataset registration
 +-- configs/                 # ViT-B training configs
 +-- datasets/                # Category vocabularies for text prompts
 +-- demo/                    # Image / video visualization scripts
@@ -262,11 +262,11 @@ GeoSeg/
 <a id="citation"></a>
 ## 📖 Citation
 
-If GeoSeg is useful for your research, please consider citing our work.
+If GeoSeg-OV is useful for your research, please consider citing our work.
 
 ```bibtex
 @article{liu2026geoseg,
-  title={GeoSeg: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation},
+  title={GeoSeg-OV: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation},
   author={Liu, Ruizhong and Luo, Tingzhang and Zhang, Zaiyan and Chen, Jundong and Chen, Hongruixuan and Huang, Shaoguang and Zhang, Hongyan},
   journal={TODO},
   year={2026}
