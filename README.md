@@ -49,7 +49,7 @@ GeoSeg addresses open-vocabulary semantic segmentation for remote sensing imager
 GeoSeg follows the cost aggregation paradigm and introduces structural priors from frozen vision foundation models to improve cross-dataset generalization while preserving CLIP-based open-vocabulary recognition.
 
 <p align="center">
-  <img src="assets/framework.png" width="95%">
+  <img src="assets/framework.svg" width="95%">
 </p>
 
 <a id="hrlc-benchmark"></a>
