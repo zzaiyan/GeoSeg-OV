@@ -98,7 +98,7 @@ Reference environment used during development:
 
 ### VFM Setup
 
-This project uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) as a VFM decoder. Our framework is flexible and can work with different VFMs, such as DINO or SAM; we chose Depth Anything V2 for its achieving better performance in our experiments. Download the pretrained weights:
+This project uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) as a VFM encoder. Our framework is flexible and can work with different VFMs, such as DINO or SAM; we chose Depth Anything V2 for its achieving better performance in our experiments. Download the pretrained weights:
 
 - [depth_anything_v2_vitb.pth](https://huggingface.co/depth-anything/Depth-Anything-V2-Base/resolve/main/depth_anything_v2_vitb.pth)
 
@@ -172,12 +172,27 @@ root = "TODO_LOCAL_PATH_TO/GHRLandCover"
 <a id="model-zoo"></a>
 ## 🏆 Model Zoo
 
-Pretrained GeoSeg-OV checkpoints will be provided here.
+Pretrained GeoSeg-OV checkpoints and reproduction logs are provided below.  
+`mIoU Avg.` is the mean mIoU over the six held-out datasets in the HRLC cross-dataset protocol (excluding the training source).
 
 | Training set | Backbone | Auxiliary VFM | mIoU Avg. | Checkpoint | Log |
 | --- | --- | --- | ---: | --- | --- |
-| FLAIR | CLIP ViT-B/16 | Depth Anything V2 ViT-B | TODO | [TODO](TODO_FLAIR_VITB_CKPT) | [TODO](TODO_FLAIR_VITB_LOG) |
-| OpenEarthMap | CLIP ViT-B/16 | Depth Anything V2 ViT-B | TODO | [TODO](TODO_OEM_VITB_CKPT) | [TODO](TODO_OEM_VITB_LOG) |
+| FLAIR | CLIP ViT-B/16 | Depth Anything V2 ViT-B | 44.64 | [output_flair1.zip](https://huggingface.co/datasets/rzliu1026/GHRLandCover/resolve/main/output_flair1.zip?download=true) | [eval_flair_log.txt](train_eval_log/eval_flair_log.txt) |
+| OpenEarthMap | CLIP ViT-B/16 | Depth Anything V2 ViT-B | 42.90 | [output_oem1.zip](https://huggingface.co/datasets/rzliu1026/GHRLandCover/resolve/main/output_oem1.zip?download=true) | [eval_oem_log.txt](train_eval_log/eval_oem_log.txt) |
+
+Download a checkpoint zip, unzip it in the repo root, then evaluate with the corresponding script (weights are `output_flair1/model_final.pth` or `output_oem1/model_final.pth`):
+
+```bash
+# FLAIR-trained model
+wget -O output_flair1.zip "https://huggingface.co/datasets/rzliu1026/GHRLandCover/resolve/main/output_flair1.zip?download=true"
+unzip output_flair1.zip
+sh eval_flair.sh configs/vitb_384_flair.yaml 1 output_flair1
+
+# OpenEarthMap-trained model
+wget -O output_oem1.zip "https://huggingface.co/datasets/rzliu1026/GHRLandCover/resolve/main/output_oem1.zip?download=true"
+unzip output_oem1.zip
+sh eval_oem.sh configs/vitb_384_oem.yaml 1 output_oem1
+```
 
 <a id="training"></a>
 ### Training
@@ -221,7 +236,7 @@ python train_net.py \
   --num-gpus 1 \
   --eval-only \
   OUTPUT_DIR output/eval_single \
-  MODEL.WEIGHTS TODO_PATH_TO_CHECKPOINT \
+  MODEL.WEIGHTS output_flair1/model_final.pth \
   MODEL.SEM_SEG_HEAD.TEST_CLASS_JSON datasets/Potsdam.json \
   DATASETS.TEST '("Potsdam_all_sem_seg",)' \
   TEST.SLIDING_WINDOW True \
