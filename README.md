@@ -4,7 +4,7 @@
   <img src="assets/banner.jpg" width="95%">
 </p>
 
-<h2 align="center">🛰️ GeoSeg-OV: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation</h2>
+<h2 align="center">🛰️ GeoSeg-OV: Bridging Geospatial Gaps with Structural Guidance for Open-Vocabulary Remote Sensing Segmentation</h2>
 
 Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, Jundong Chen<sup>4</sup>, Hongruixuan Chen<sup>5</sup>, Shaoguang Huang<sup>1,*</sup>, Hongyan Zhang<sup>1</sup>
 
@@ -15,7 +15,8 @@ Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, J
 <sup>5</sup>RIKEN AIP &nbsp;
 <sup>*</sup>Corresponding author
 
-[![Paper](https://img.shields.io/badge/Paper-TODO-red.svg)](TODO_PAPER_LINK)
+[![arXiv](https://img.shields.io/badge/arXiv-2608.10426-b31b1b.svg)](https://arxiv.org/abs/2608.10426)
+[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2608.10426)
 [![Project](https://img.shields.io/badge/Project_Page-TODO-blue.svg)](TODO_PROJECT_PAGE)
 [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-green.svg)](https://huggingface.co/datasets/rzliu1026/GHRLandCover)
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](LICENSE)
@@ -39,6 +40,7 @@ Ruizhong Liu<sup>1</sup>, Tingzhang Luo<sup>2</sup>, Zaiyan Zhang<sup>3</sup>, J
 
 ## 📰 News
 
+- `[2026.08]` Paper released on [arXiv](https://arxiv.org/abs/2608.10426).
 - `[2026.06]` Repository created.
 
 <a id="overview"></a>
@@ -281,9 +283,9 @@ If GeoSeg-OV is useful for your research, please consider citing our work.
 
 ```bibtex
 @article{liu2026geoseg,
-  title={GeoSeg-OV: Bridging Geospatial Gaps with Structural Priors for Open-Vocabulary Remote Sensing Segmentation},
+  title={GeoSeg-OV: Bridging Geospatial Gaps with Structural Guidance for Open-Vocabulary Remote Sensing Segmentation},
   author={Liu, Ruizhong and Luo, Tingzhang and Zhang, Zaiyan and Chen, Jundong and Chen, Hongruixuan and Huang, Shaoguang and Zhang, Hongyan},
-  journal={TODO},
+  journal={arXiv preprint arXiv:2608.10426},
   year={2026}
 }
 ```
